@@ -11,16 +11,3 @@ requires-python = ">=3.10"
 
 [project.scripts]
 feal = "feal.cli:main"
-
-[dependency-groups]
-dev = ["pytest>=8", "ruff>=0.11", "mypy>=1.15"]
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]
-
-[tool.mypy]
-strict = true
-files = ["src", "tests"]
-
-[tool.ruff.lint]
-extend-select = ["I", "UP", "B"]

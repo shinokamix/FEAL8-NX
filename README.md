@@ -6,36 +6,34 @@
 
 **Используйте только учебные данные.** Проект не предназначен для защиты секретов.
 
-## Запуск
+## Быстрый старт
 
-В корне проекта выполните команды с `uv`. Он создаст окружение и установит пакет автоматически.
+Для запуска и тестов достаточно Python 3.10 или новее. Из корня репозитория перейдите в каталог исходников.
 
 ```sh
-uv run feal demo
-uv run feal keygen key.bin
-uv run feal enc key.bin README.md demo.feal
-uv run feal dec key.bin demo.feal copy.md
-uv run feal hash README.md
-uv run feal hash copy.md
+cd src
+python -m feal demo
+python -m unittest discover -s ../tests -v
+```
+
+## Пример работы с файлом
+
+Выполните из того же каталога `src`. В Windows вместо `python` можно использовать `py`.
+
+```sh
+python -m feal keygen key.bin
+python -m feal enc key.bin ../README.md demo.feal
+python -m feal dec key.bin demo.feal copy.md
+python -m feal hash ../README.md
+python -m feal hash copy.md
 ```
 
 Две последние команды должны вывести одинаковые суммы. Для повторного запуска выберите новые имена файлов. Программа не перезаписывает существующие файлы. Сохраняйте ключ отдельно и не публикуйте его.
 
-Без `uv` установите пакет в виртуальное окружение через `python -m pip install -e .`. Вместо `uv run feal` используйте `feal` или `python -m feal`.
-
 Без аргументов программа запускает демонстрацию. В выводе `P` обозначает изменение одного бита сообщения, `K` — одного бита ключа. Код выхода 1 означает ошибку файла или данных, 2 — ошибку аргументов.
 
-## Разработка
+## Установка по желанию
 
-```sh
-uv sync --locked
-uv run pytest -q
-uv run ruff check
-uv run ruff format --check
-uv run mypy
-uv build
-```
-
-Для замеров на TXT, BMP и ZIP выполните `uv run pytest -qs tests/test_formats.py`.
+Чтобы запускать `feal` из любого каталога, активируйте виртуальное окружение и выполните из корня репозитория `python -m pip install -e .`. Для сборки pip использует setuptools.
 
 [Алгоритм и формат файла](docs/algorithm.md) · [Результаты и методика проверки](docs/report.md)
