@@ -1,3 +1,5 @@
+import random
+
 import pytest
 
 from feal import FEAL
@@ -28,3 +30,12 @@ def test_parameters(size: int, rounds: int) -> None:
 def test_block_size() -> None:
     with pytest.raises(ValueError):
         FEAL(KEY).block(b"short")
+
+
+@pytest.mark.parametrize(("size", "rounds"), [(8, 8), (16, 8), (16, 32)])
+def test_round_trips(size: int, rounds: int) -> None:
+    rng = random.Random(42)
+    for _ in range(100):
+        cipher = FEAL(rng.randbytes(size), rounds)
+        block = rng.randbytes(8)
+        assert cipher.block(cipher.block(block), True) == block

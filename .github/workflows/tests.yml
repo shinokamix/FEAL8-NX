@@ -15,7 +15,6 @@ jobs:
       - run: uv sync --locked --python ${{ matrix.python }}
       - run: uv run --no-sync pytest -q
       - run: uv run --no-sync feal demo
-      - run: python feal_family_demo.py --help && python test_files.py
       - if: matrix.python == '3.11'
         run: |
           uv run --no-sync ruff check

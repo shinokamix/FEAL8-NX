@@ -6,29 +6,22 @@
 
 **Используйте только учебные данные.** Проект не предназначен для защиты секретов.
 
-## Запуск без установки
+## Запуск
 
-Из корня репозитория выполните команды ниже. В Windows вместо `python` можно использовать `py`.
+В корне проекта выполните команды с `uv`. Он создаст окружение и установит пакет автоматически.
 
 ```sh
-python feal_family_demo.py demo
-python feal_family_demo.py keygen key.bin
-python feal_family_demo.py enc key.bin README.md demo.feal
-python feal_family_demo.py dec key.bin demo.feal copy.md
-python feal_family_demo.py hash README.md
-python feal_family_demo.py hash copy.md
+uv run feal demo
+uv run feal keygen key.bin
+uv run feal enc key.bin README.md demo.feal
+uv run feal dec key.bin demo.feal copy.md
+uv run feal hash README.md
+uv run feal hash copy.md
 ```
 
 Две последние команды должны вывести одинаковые суммы. Для повторного запуска выберите новые имена файлов. Программа не перезаписывает существующие файлы. Сохраняйте ключ отдельно и не публикуйте его.
 
-## Установка пакета
-
-В виртуальном окружении выполните `python -m pip install -e .`. После установки доступны `feal` и `python -m feal` с теми же аргументами.
-
-```sh
-feal --help
-python -m feal demo
-```
+Без `uv` установите пакет в виртуальное окружение через `python -m pip install -e .`. Вместо `uv run feal` используйте `feal` или `python -m feal`.
 
 Без аргументов программа запускает демонстрацию. В выводе `P` обозначает изменение одного бита сообщения, `K` — одного бита ключа. Код выхода 1 означает ошибку файла или данных, 2 — ошибку аргументов.
 
@@ -43,8 +36,6 @@ uv run mypy
 uv build
 ```
 
-- `src/feal/` содержит пакет и интерфейс командной строки.
-- `tests/` содержит автоматические проверки, включая ошибки CLI и совместимость файлов.
-- `python test_files.py` запускает пример с TXT, BMP и ZIP во временной папке. Проверки граничных размеров и повреждённых файлов перенесены в pytest.
+Для замеров на TXT, BMP и ZIP выполните `uv run pytest -qs tests/test_formats.py`.
 
 [Алгоритм и формат файла](docs/algorithm.md) · [Результаты и методика проверки](docs/report.md)
